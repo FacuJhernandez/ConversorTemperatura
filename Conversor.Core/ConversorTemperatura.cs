@@ -1,5 +1,5 @@
 namespace Conversor.Core;
-public class ConversorTemperatura
+public  class ConversorTemperatura
 {
     public ConversorTemperatura()
     {
