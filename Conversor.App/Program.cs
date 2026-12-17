@@ -1,10 +1,16 @@
 ﻿
 using Conversor.Core;
+using Spectre.Console;
 
 ConversorTemperatura conversor= new ConversorTemperatura();
-double resultado= conversor.CelsiusAFahrenheit(0);
-Console.WriteLine("OºC = " + resultado + " ºF");
-double resultado2= conversor.CelsiusAFahrenheit(100);
-Console.WriteLine("100ºC = " + resultado2 + " ºF");
-double resultado3= conversor.FahrenheitACelsius(98.6);
-Console.WriteLine("98.6ºF = " + resultado3 + " ºC");
+
+var tabla = new Table();
+tabla.AddColumn("Celsius");
+tabla.AddColumn("Fahrenheit");
+tabla.AddRow("0ºC",conversor.CelsiusAFahrenheit(0).ToString());
+tabla.AddRow("20ºC",conversor.CelsiusAFahrenheit(20).ToString());
+tabla.AddRow("40ºC",conversor.CelsiusAFahrenheit(40).ToString());
+tabla.AddRow("60ºC",conversor.CelsiusAFahrenheit(60).ToString());
+tabla.AddRow("100ºC",conversor.CelsiusAFahrenheit(100).ToString());
+
+AnsiConsole.Write(tabla);
