@@ -27,3 +27,23 @@ La solución es un archivo que agrupa varios proyectos relacionados, como un ín
 ## Subtítulo
 -Se aprende a usar git y reeverlo
 **negrita** y `código`
+
+
+
+# Clase 4
+## Subtítulo
+- Se aprendio que es Nuget, como implemetar paquetes en el proyecto
+
+## Tarjetas de repaso: clase 4 (NuGet)
+
+**¿Qué hace `dotnet package add` y dónde se guarda el paquete?**
+Agrega un `PackageReference` al `.csproj` del proyecto. Al compilar, NuGet baja el paquete a la caché global (`~/.nuget/packages/<paquete>/<versión>`), compartida por todos mis proyectos. Por eso a Git solo llega el cambio del `.csproj`.
+
+**¿Por qué Spectre.Console va en App y no en Core?**
+Core tiene las reglas de negocio (la lógica) y App se encarga de cómo mostrar la información. Core no tiene que saber cómo se muestran los datos, así que el paquete para dibujar tablas en la consola va en App.
+
+**¿Qué es NuGet?**
+Es el gestor de paquetes de .NET, como Maven en Java. Descarga los paquetes de nuget.org, maneja sus versiones y resuelve sus dependencias.
+
+
+
