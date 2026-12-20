@@ -46,4 +46,29 @@ Core tiene las reglas de negocio (la lógica) y App se encarga de cómo mostrar 
 Es el gestor de paquetes de .NET, como Maven en Java. Descarga los paquetes de nuget.org, maneja sus versiones y resuelve sus dependencias.
 
 
+# Clase 5
+## Integrador y autoevaluación
 
+Hice la tarea integradora: creé una solución desde cero con dos proyectos (PropinasCore y PropinasApp) para calcular propinas, con Spectre.Console para la tabla, y la subí a GitHub con README: https://github.com/FacuJhernandez/CalculadoraPropina
+
+Lo que aprendí:
+- `dotnet new -n Nombre` ya crea la carpeta: no hay que crearla a mano.
+- El nombre de un método tiene que decir exactamente lo que devuelve.
+- Reutilizar métodos en vez de repetir la fórmula (CalcularTotal usa CalcularPropina).
+- Leer todos los requisitos antes de dar algo por terminado.
+
+Reforzar IL/JIT, Maven, `internal` y typosquatting (tarjetas abajo).
+
+## Tarjetas de repaso: clase 5 (integrador y autoevaluación)
+
+**¿Qué tiene adentro un .dll y qué hace el CLR con eso al ejecutar?**
+El .dll tiene código intermedio (IL) + metadatos, no código de máquina. Al ejecutar el programa, el CLR compila el IL a código de máquina sobre la marcha: eso se llama JIT. Es como el bytecode de Java con la JVM.
+
+**¿Qué diferencia hay entre `dotnet sln add` y `dotnet reference add`, comparado con Maven?**
+`sln add` es como `<modules>` en el pom padre: agrupa los proyectos. `reference add` es como `<dependency>`: conecta el código de un proyecto con otro (y modifica el .csproj).
+
+**¿Qué pasa si saco el `public` de una clase de Core y la uso desde App?**
+No compila: el error dice que la clase es inaccesible por su nivel de protección. Sin modificador, una clase es `internal` por defecto, o sea que solo es visible dentro de su propio ensamblado (Core).
+
+**¿Qué es el typosquatting y cómo lo evito?**
+Son paquetes maliciosos con nombres parecidos a los populares, que esperan que me equivoque al escribir el nombre. Lo evito copiando el nombre o el comando desde nuget.org o la documentación oficial, y mirando las descargas y si el autor está verificado.
