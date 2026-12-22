@@ -72,3 +72,27 @@ No compila: el error dice que la clase es inaccesible por su nivel de protecció
 
 **¿Qué es el typosquatting y cómo lo evito?**
 Son paquetes maliciosos con nombres parecidos a los populares, que esperan que me equivoque al escribir el nombre. Lo evito copiando el nombre o el comando desde nuget.org o la documentación oficial, y mirando las descargas y si el autor está verificado.
+
+
+# Clase 6
+## Tipos y conversiones
+
+Vi cómo se estructura un programa con top-level statements, los tipos básicos, `var` y las formas de convertir entre tipos. Hice un ejercicio para repartir un gasto entre varias personas: https://github.com/FacuJhernandez/FundamentosCSharp
+
+Lo que aprendí:
+- Convertir los datos una sola vez, al principio.
+- Probar con más de un caso: con uno solo, un código mal puede parecer bien.
+
+## Tarjetas de repaso: clase 6 (tipos y conversiones)
+
+**¿Cuándo uso `double` y cuándo `decimal`, y por qué?**
+`decimal` para plata, porque guarda exactos números como 0,1. `double` para medidas o cálculos científicos, porque es más rápido pero aproxima: `0.1 + 0.2 == 0.3` da False.
+
+**¿Cuánto da `7 / 2` y cómo hago para que dé 3,5?**
+Da 3, porque `int / int` da `int` y corta los decimales. Para que dé 3,5, uno de los dos tiene que ser `double`: `7 / 2.0` o `(double)7 / 2`.
+
+**¿Qué diferencia hay entre una conversión implícita, un cast y `Parse`?**
+Implícita: C# la hace sola porque el destino admite cualquier valor del origen (`int` a `decimal`). Cast: la escribo yo y acepto que puedo perder datos (`(int)3.9` da 3). `Parse`: convierte un texto en número (`int.Parse("42")`).
+
+**¿`var` hace que una variable pueda cambiar de tipo?**
+No. El compilador deduce el tipo según el valor que le pongo, y queda fijo. `var edad = 30;` es `int` para siempre.
